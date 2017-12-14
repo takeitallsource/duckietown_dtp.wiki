@@ -10,9 +10,9 @@ The detection algorithm provides the coordinates of the vertices of bounding box
 
 ### Kinematics
 
-Denoting the state of duckiebot _i_ as INSERT STATE VECTOR, the kinematics of each duckiebot in the robot frame are 
+Denoting the state of duckiebot _i_ as $\mu^i_k = [x_k^i,y_k^i,v_{x_{k}}^i,v_{y_{k}}^i]^T$  the kinematics of each duckiebot in the robot frame are 
 
-INSERT KINEMATIC EQUATIONS
+INSERT KINEMATCS
 
 The tracked state here is . In theory, the bottom of each bounding box provided by the detection algorithm should lie along the ground. Thus, by using the homography matrix, this line can be projected onto the ground plane, yielding two points in the robot frame. 
 

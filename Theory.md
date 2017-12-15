@@ -10,7 +10,7 @@ The detection algorithm provides the coordinates of the vertices of bounding box
 
 ### Time Propagation
 
-Denoting the state of duckiebot _i_ as $\mu^i_k = [x_k^i,y_k^i,v_{x_{k}}^i,v_{y_{k}}^i]^T$  the discrete time kinematics of each duckiebot in the robot frame are 
+Denoting the state of duckiebot _i_ as $\boldsymbol{\mu}^i_k = [x_k^i,y_k^i,v_{x_{k}}^i,v_{y_{k}}^i]^T$  the discrete time kinematics of each duckiebot in the robot frame are 
 
 \begin{align*}
 	x_k^i = x_{k-1}^i + Tv_{x_{k-1}}^i \\
@@ -19,24 +19,32 @@ Denoting the state of duckiebot _i_ as $\mu^i_k = [x_k^i,y_k^i,v_{x_{k}}^i,v_{y_
 	v_{y_k}^i = v_{y_{k-1}}^i + Ta_{y_{k-1}}^i.
 \end{align*}
 
-In state space form, this becomes
+Here, $\mathbf{p}_k^i [x_k^i y_k^i]^T$, $\mathbf{v}_k^i [v_{x_k}^i v_{y_k}^i]^T$ and  $\mathbf{a}_k^i [a_{x_k}^i a_{y_k}^i]^T$ are the position, velocity and acceleration of duckiebot _i_ resolved in the robot frame and T is the integration time step. In state space form, this becomes
 
 \begin{align*}
     \begin{bmatrix}%
- 	   x_k^i \\ y_k^i \\ v_{x_k}^i \\ v_{y_k}^i
+ 	  \mathbf{p}_k^i \\ \mathbf{v}_k^i
     \end{bmatrix}
     =
     \mathbf{1}_{4 \times 4}
     \begin{bmatrix}%
- 	   x_{k-1}^i \\ y_{k-1}^i \\ v_{x_{k-1}}^i \\ v_{y_{k-1}}^i
+ 	   \mathbf{p}_{k-1}^i \\  \mathbf{v}_{k-1}^i
     \end{bmatrix}
     + T\mathbf{1}_{4 \times 4}
     \begin{bmatrix}%
- 	   v_{x_{k-1}}^i \\ v_{y_{k-1}}^i \\a_{x_{k-1}}^i \\ a_{y_{k-1}}^i
-    \end{bmatrix} .   
+ 	  \mathbf{v}_{k-1}^i \\ \mathbf{a}_{k-1}^i
+    \end{bmatrix} .    
 \end{align*}
 
-In order to propagate the state estimate through time, it is assumed that a measurement of the acceleration of each duckiebot is available, despite this not being the case. It will be assumed that the acceleration of each duckiebot is nominally 0 m/s^2. 
+In order to propagate the state estimate through time, it is assumed that a measurement of the acceleration of each duckiebot is available, despite this not being the case. It will be assumed that the acceleration of each duckiebot is nominally 0 m/s^2. Denoting the measured acceleration as $\mathbf{u}_k^i$, the measurement model is
+
+\begin{align*}
+	\mathbf{u}_k^i = \mathbf{a}_k^i + \mathbf{w}_k^i,
+\end{align*}
+
+where $\mathbf{w}_k^i$ is defined as a Gaussian random variable with mean **0** and covariance $\mathbf{Q}_k^i$.
+
+
 
 
 The tracked state here is . In theory, the bottom of each bounding box provided by the detection algorithm should lie along the ground. Thus, by using the homography matrix, this line can be projected onto the ground plane, yielding two points in the robot frame. 

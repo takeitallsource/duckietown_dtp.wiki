@@ -18,14 +18,7 @@ In theory, the bottom of each bounding box should lie along the ground plane. Th
 	d = min(\left\Vert \mathbf{p}_{10}\right\Vert, \left\Vert \mathbf{p}_{20}\right\Vert).  
 \end{align*}
 
-That is, the estimate is taken to be the distance to the closest point on the bounding box. This was chosen for safety and robustness reasons. 
-
-\begin{align*}
-	d = min(
-	y_k^i = y_{k-1}^i + Tv_{y_{k-1}}^i \\
-	v_{x_k}^i = v_{x_{k-1}}^i + Ta_{x_{k-1}}^i \\
-	v_{y_k}^i = v_{y_{k-1}}^i + Ta_{y_{k-1}}^i.
-\end{align*}
+Whichever point minimizes $d$ is chosen to be the estimate of the position of the duckiebot. This was chosen for safety and robustness reasons. 
 
 ### Time Propagation
 
